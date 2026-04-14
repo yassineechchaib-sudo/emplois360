@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Concours de la fonction publique au Maroc - Emploi360">
+  <meta name="keywords" content="concours, fonction publique, Maroc, emploi public">
+  <meta property="og:title" content="Concours Publics | Emploi360">
+  <meta property="og:description" content="Explorez les concours de la fonction publique marocaine">
+  <title>Concours Publics | Emploi360</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/rtl.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%231a3c6e' width='100' height='100'/%3E%3Ctext x='50' y='65' font-size='60' font-weight='bold' fill='%23f5a623' text-anchor='middle'%3E360%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <main class="container">
+    <h1 class="page-title">Concours de la Fonction Publique</h1>
+    
+    <p class="text-large mb-2xl">Explorez les concours organisés par échelle salariale. Sélectionnez une échelle pour voir tous les concours disponibles.</p>
+    
+    <div class="grid grid-3 mb-2xl" id="scalesGrid">
+      <!-- Populated by JavaScript -->
+    </div>
+    
+    <div id="concoursList" style="display: none;">
+      <h2 id="scaleTitle" class="mb-xl"></h2>
+      
+      <div class="flex mb-xl">
+        <input type="text" id="searchInput" class="form-input" placeholder="Rechercher un concours..." style="flex: 1;">
+        <button onclick="resetFilters()" class="btn btn-secondary ml-md">Réinitialiser</button>
+      </div>
+      
+      <div class="grid grid-2" id="concoursGrid">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>À propos</h3>
+        <ul>
+          <li><a href="a-propos.html">Qui sommes-nous</a></li>
+          <li><a href="contact.html">Nous contacter</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Ressources</h3>
+        <ul>
+          <li><a href="salaires.html">Grille des salaires</a></li>
+          <li><a href="calendrier.html">Calendrier 2026</a></li>
+          <li><a href="secteur-prive.html">Offres privées</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Légal</h3>
+        <ul>
+          <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="mailto:Intelleweb1@gmail.com">Nous écrire</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Emploi360. Tous droits réservés.</p>
+    </div>
+  </footer>
+  
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    let currentScale = null;
+    
+    function initializeScales() {
+      const grid = document.getElementById('scalesGrid');
+      grid.innerHTML = scales.map(scale => {
+        const count = publicConcours.filter(c => c.scale === scale.id).length;
+        return `
+          <div class="card stagger-item" onclick="selectScale(${scale.id})">
+            <h3 class="mb-md">${scale.name}</h3>
+            <p class="text-muted mb-lg">${scale.description}</p>
+            <p class="text-large mb-lg"><strong>${count}</strong> concours</p>
+            <button class="btn btn-primary" style="width: 100%;">Voir les concours</button>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function selectScale(scaleId) {
+      currentScale = scaleId;
+      const scale = scales.find(s => s.id === scaleId);
+      
+      document.getElementById('scalesGrid').style.display = 'none';
+      document.getElementById('concoursList').style.display = 'block';
+      document.getElementById('scaleTitle').textContent = `Concours - ${scale.name}`;
+      
+      displayConcours(scaleId);
+    }
+    
+    function displayConcours(scaleId) {
+      const concours = publicConcours.filter(c => c.scale === scaleId);
+      const grid = document.getElementById('concoursGrid');
+      
+      grid.innerHTML = concours.map(c => {
+        const daysLeft = daysUntil(c.deadline);
+        const urgency = getUrgencyColor(daysLeft);
+        const percentage = getUrgencyPercentage(daysLeft);
+        const isNew = isBadgeNew(c.createdAt);
+        const isLastChance = isBadgeLastChance(c.deadline);
+        const isTrending = isBadgeTrending(c.views);
+        const isFav = isFavorite(c.id, 'concours');
+        
+        return `
+          <div class="card stagger-item">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">${c.title}</h3>
+                <p class="text-muted">${c.ministry}</p>
+              </div>
+              <button class="btn-icon" onclick="toggleFavorite(${c.id}, 'concours')" title="Ajouter aux favoris">
+                ${isFav ? '❤️' : '🤍'}
+              </button>
+            </div>
+            
+            <div class="card-meta">
+              <span>📍 ${c.region}</span>
+              <span>👥 ${c.positions} postes</span>
+              <span>⏰ ${daysLeft} jours</span>
+            </div>
+            
+            <div class="card-tags">
+              ${isNew ? '<span class="tag success">Nouveau</span>' : ''}
+              ${isLastChance ? '<span class="tag danger">Dernière chance</span>' : ''}
+              ${isTrending ? '<span class="tag accent">Tendance</span>' : ''}
+              <span class="tag primary">${c.body}</span>
+            </div>
+            
+            <div class="progress-bar">
+              <div class="progress-fill ${urgency}" style="width: ${percentage}%"></div>
+            </div>
+            
+            <div class="flex-between mb-lg">
+              <span class="text-small">Date limite: ${formatDate(c.deadline)}</span>
+              <span class="text-small">${daysLeft} jours restants</span>
+            </div>
+            
+            <div class="flex" style="gap: 0.5rem;">
+              <a href="concours-detail.html?id=${c.id}" class="btn btn-primary" style="flex: 1;">Voir le détail</a>
+              <button class="btn-icon" onclick="copyToClipboard('${window.location.origin}/pages/concours-detail.html?id=${c.id}')" title="Copier le lien">
+                🔗
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function toggleFavorite(id, type) {
+      if (isFavorite(id, type)) {
+        removeFavorite(id, type);
+      } else {
+        saveFavorite(id, type);
+      }
+      displayConcours(currentScale);
+    }
+    
+    function resetFilters() {
+      document.getElementById('scalesGrid').style.display = 'grid';
+      document.getElementById('concoursList').style.display = 'none';
+      currentScale = null;
+    }
+    
+    // Initialize on page load
+    window.addEventListener('load', initializeScales);
+  </script>
+</body>
+</html>

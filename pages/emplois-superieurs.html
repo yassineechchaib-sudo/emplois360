@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Emplois supérieurs - Emploi360">
+  <title>Emplois Supérieurs | Emploi360</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/rtl.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%231a3c6e' width='100' height='100'/%3E%3Ctext x='50' y='65' font-size='60' font-weight='bold' fill='%23f5a623' text-anchor='middle'%3E360%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <main class="container">
+    <h1 class="page-title">Emplois Supérieurs</h1>
+    
+    <p class="text-large mb-2xl">Découvrez les postes supérieurs de la fonction publique marocaine (Échelles 10 et 11).</p>
+    
+    <div class="grid grid-2" id="emploisGrid">
+      <!-- Populated by JavaScript -->
+    </div>
+  </main>
+  
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>À propos</h3>
+        <ul>
+          <li><a href="a-propos.html">Qui sommes-nous</a></li>
+          <li><a href="contact.html">Nous contacter</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Ressources</h3>
+        <ul>
+          <li><a href="secteur-public.html">Concours publics</a></li>
+          <li><a href="salaires.html">Grille des salaires</a></li>
+          <li><a href="secteur-prive.html">Offres privées</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Légal</h3>
+        <ul>
+          <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="mailto:Intelleweb1@gmail.com">Nous écrire</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Emploi360. Tous droits réservés.</p>
+    </div>
+  </footer>
+  
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    function displayEmploisSuperieurs() {
+      const emplois = publicConcours.filter(c => c.scale >= 10);
+      const grid = document.getElementById('emploisGrid');
+      
+      grid.innerHTML = emplois.map(e => {
+        const daysLeft = daysUntil(e.deadline);
+        const urgency = getUrgencyColor(daysLeft);
+        const percentage = getUrgencyPercentage(daysLeft);
+        
+        return `
+          <div class="card stagger-item">
+            <h3 class="card-title">${e.title}</h3>
+            <p class="text-muted mb-lg">${e.ministry}</p>
+            
+            <div class="card-meta mb-lg">
+              <span>📍 ${e.region}</span>
+              <span>👥 ${e.positions} postes</span>
+            </div>
+            
+            <div class="progress-bar">
+              <div class="progress-fill ${urgency}" style="width: ${percentage}%"></div>
+            </div>
+            
+            <p class="text-small text-muted mb-lg">Date limite: ${formatDate(e.deadline)}</p>
+            
+            <a href="concours-detail.html?id=${e.id}" class="btn btn-primary" style="width: 100%;">Voir le détail</a>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    window.addEventListener('load', displayEmploisSuperieurs);
+  </script>
+</body>
+</html>

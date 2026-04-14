@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Questions fréquemment posées - Emploi360">
+  <meta name="keywords" content="FAQ, questions, réponses, emploi, concours">
+  <meta property="og:title" content="FAQ | Emploi360">
+  <meta property="og:description" content="Trouvez les réponses à vos questions sur les concours et l'emploi">
+  <title>FAQ | Emploi360</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/rtl.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%231a3c6e' width='100' height='100'/%3E%3Ctext x='50' y='65' font-size='60' font-weight='bold' fill='%23f5a623' text-anchor='middle'%3E360%3C/text%3E%3C/svg%3E">
+  
+  <style>
+    .accordion {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: var(--spacing-lg);
+    }
+    
+    .accordion-item {
+      border-bottom: 1px solid var(--color-border);
+    }
+    
+    .accordion-item:last-child {
+      border-bottom: none;
+    }
+    
+    .accordion-header {
+      padding: var(--spacing-lg);
+      background-color: var(--color-bg-secondary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color var(--transition-fast);
+      border: none;
+      width: 100%;
+      font-family: var(--font-primary);
+      font-size: var(--font-size-lg);
+      font-weight: 600;
+      color: var(--color-text);
+    }
+    
+    .accordion-header:hover {
+      background-color: var(--color-border);
+    }
+    
+    .accordion-header.active {
+      background-color: var(--color-primary);
+      color: white;
+    }
+    
+    .accordion-icon {
+      transition: transform var(--transition-fast);
+      font-size: var(--font-size-xl);
+    }
+    
+    .accordion-header.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+    
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--transition-base);
+      background-color: var(--color-bg);
+    }
+    
+    .accordion-content.active {
+      max-height: 1000px;
+    }
+    
+    .accordion-body {
+      padding: var(--spacing-lg);
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1 class="page-title">Questions Fréquemment Posées</h1>
+    
+    <p class="text-large mb-2xl">Trouvez les réponses à vos questions sur les concours, l'emploi et Emploi360.</p>
+    
+    <div class="accordion" id="faqAccordion">
+      <!-- Populated by JavaScript -->
+    </div>
+    
+    <div class="card mt-2xl">
+      <h3>Vous n'avez pas trouvé votre réponse ?</h3>
+      <p class="mb-lg">N'hésitez pas à nous contacter directement.</p>
+      <a href="contact.html" class="btn btn-primary">Nous contacter</a>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>À propos</h3>
+        <ul>
+          <li><a href="a-propos.html">Qui sommes-nous</a></li>
+          <li><a href="contact.html">Nous contacter</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Ressources</h3>
+        <ul>
+          <li><a href="secteur-public.html">Concours publics</a></li>
+          <li><a href="secteur-prive.html">Offres privées</a></li>
+          <li><a href="salaires.html">Grille des salaires</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Légal</h3>
+        <ul>
+          <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="mailto:Intelleweb1@gmail.com">Nous écrire</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Emploi360. Tous droits réservés.</p>
+    </div>
+  </footer>
+  
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    function initializeFAQ() {
+      const accordion = document.getElementById('faqAccordion');
+      
+      accordion.innerHTML = faqItems.map((item, index) => `
+        <div class="accordion-item">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span>${item.question}</span>
+            <span class="accordion-icon">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              ${item.answer}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    function toggleAccordion(header) {
+      const content = header.nextElementSibling;
+      const isActive = header.classList.contains('active');
+      
+      // Close all other accordion items
+      document.querySelectorAll('.accordion-header').forEach(h => {
+        h.classList.remove('active');
+        h.nextElementSibling.classList.remove('active');
+      });
+      
+      // Toggle current item
+      if (!isActive) {
+        header.classList.add('active');
+        content.classList.add('active');
+      }
+    }
+    
+    // Initialize on page load
+    window.addEventListener('load', initializeFAQ);
+  </script>
+</body>
+</html>

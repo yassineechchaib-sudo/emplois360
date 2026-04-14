@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Détails du concours - Emploi360">
+  <title>Détails du Concours | Emploi360</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/rtl.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%231a3c6e' width='100' height='100'/%3E%3Ctext x='50' y='65' font-size='60' font-weight='bold' fill='%23f5a623' text-anchor='middle'%3E360%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <main class="container">
+    <div id="concoursDetail">
+      <!-- Populated by JavaScript -->
+    </div>
+  </main>
+  
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>À propos</h3>
+        <ul>
+          <li><a href="a-propos.html">Qui sommes-nous</a></li>
+          <li><a href="contact.html">Nous contacter</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Ressources</h3>
+        <ul>
+          <li><a href="secteur-public.html">Concours publics</a></li>
+          <li><a href="salaires.html">Grille des salaires</a></li>
+          <li><a href="secteur-prive.html">Offres privées</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Légal</h3>
+        <ul>
+          <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="mailto:Intelleweb1@gmail.com">Nous écrire</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Emploi360. Tous droits réservés.</p>
+    </div>
+  </footer>
+  
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    function displayConcoursDetail() {
+      const id = getUrlParameter('id');
+      const concours = publicConcours.find(c => c.id == id);
+      
+      if (!concours) {
+        document.getElementById('concoursDetail').innerHTML = '<p class="text-center">Concours non trouvé</p>';
+        return;
+      }
+      
+      const daysLeft = daysUntil(concours.deadline);
+      const isFav = isFavorite(concours.id, 'concours');
+      
+      const html = `
+        <div class="fade-in">
+          <div class="flex-between mb-xl">
+            <h1 class="page-title">${concours.title}</h1>
+            <button class="btn-icon" onclick="toggleFavorite(${concours.id}, 'concours')" title="Ajouter aux favoris" style="font-size: 2rem;">
+              ${isFav ? '❤️' : '🤍'}
+            </button>
+          </div>
+          
+          <div class="grid grid-2 mb-2xl">
+            <div class="card">
+              <h3>📋 Source Officielle</h3>
+              <p class="mb-lg"><strong>${concours.source}</strong></p>
+              <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem;">
+                <span class="badge verified">✓ Source vérifiée</span>
+              </div>
+              <p class="text-small text-muted">Cette information provient d'une source officielle vérifiée.</p>
+            </div>
+            
+            <div class="card">
+              <h3>⏰ Compte à rebours</h3>
+              <p class="text-4xl mb-md" style="color: var(--color-accent); font-weight: 700;">${daysLeft}</p>
+              <p class="text-large">jours restants</p>
+              <p class="text-small text-muted mt-lg">Date limite: ${formatDate(concours.deadline)}</p>
+            </div>
+          </div>
+          
+          <div class="grid grid-3 mb-2xl">
+            <div class="card">
+              <h4>🏢 Ministère</h4>
+              <p>${concours.ministry}</p>
+            </div>
+            <div class="card">
+              <h4>📍 Région</h4>
+              <p>${concours.region}</p>
+            </div>
+            <div class="card">
+              <h4>👥 Postes</h4>
+              <p>${concours.positions}</p>
+            </div>
+          </div>
+          
+          <div class="card mb-2xl">
+            <h3>📝 Description</h3>
+            <p>${concours.description}</p>
+          </div>
+          
+          <div class="card mb-2xl">
+            <h3>✅ Conditions Requises</h3>
+            <p>${concours.requirements}</p>
+          </div>
+          
+          <div class="card mb-2xl">
+            <h3>📄 Documents à Fournir</h3>
+            <ul style="list-style: none; padding: 0;">
+              ${concours.documents.map(doc => `<li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">✓ ${doc}</li>`).join('')}
+            </ul>
+          </div>
+          
+          <div class="card mb-2xl">
+            <h3>🔗 Mode de Candidature</h3>
+            <p class="mb-lg">
+              ${concours.applicationLink ? `
+                <strong>Candidature en ligne</strong><br>
+                <a href="${concours.applicationLink}" target="_blank" class="btn btn-primary mt-lg">Accéder au formulaire</a>
+              ` : `
+                <strong>Dépôt en personne</strong><br>
+                <p>Veuillez vous présenter avec votre dossier complet aux services du ${concours.ministry}</p>
+              `}
+            </p>
+          </div>
+          
+          <div class="card mb-2xl">
+            <h3>🔄 Partage</h3>
+            <div class="flex" style="gap: 0.5rem;">
+              <button onclick="shareWhatsApp('${concours.title}', window.location.href)" class="btn btn-secondary">
+                📱 WhatsApp
+              </button>
+              <button onclick="shareFacebook(window.location.href)" class="btn btn-secondary">
+                👍 Facebook
+              </button>
+              <button onclick="copyToClipboard(window.location.href)" class="btn btn-secondary">
+                🔗 Copier le lien
+              </button>
+              <button onclick="printPage()" class="btn btn-secondary">
+                🖨️ Imprimer
+              </button>
+            </div>
+          </div>
+          
+          <div class="flex" style="gap: 1rem;">
+            <a href="secteur-public.html" class="btn btn-secondary">← Retour</a>
+            ${concours.applicationLink ? `
+              <a href="${concours.applicationLink}" target="_blank" class="btn btn-primary" style="flex: 1;">Postuler maintenant</a>
+            ` : ''}
+          </div>
+        </div>
+      `;
+      
+      document.getElementById('concoursDetail').innerHTML = html;
+    }
+    
+    function toggleFavorite(id, type) {
+      if (isFavorite(id, type)) {
+        removeFavorite(id, type);
+      } else {
+        saveFavorite(id, type);
+      }
+      displayConcoursDetail();
+    }
+    
+    window.addEventListener('load', displayConcoursDetail);
+  </script>
+</body>
+</html>

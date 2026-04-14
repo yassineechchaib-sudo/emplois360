@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Grille complète des salaires de la fonction publique marocaine 2026 - Emploi360">
+  <meta name="keywords" content="salaires, fonction publique, Maroc, 2026, grille salariale">
+  <meta property="og:title" content="Grille des Salaires 2026 | Emploi360">
+  <meta property="og:description" content="Consultez la grille complète des salaires de la fonction publique marocaine">
+  <title>Grille des Salaires 2026 | Emploi360</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/rtl.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%231a3c6e' width='100' height='100'/%3E%3Ctext x='50' y='65' font-size='60' font-weight='bold' fill='%23f5a623' text-anchor='middle'%3E360%3C/text%3E%3C/svg%3E">
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1 class="page-title">Grille des Salaires 2026</h1>
+    
+    <div class="mb-2xl">
+      <p class="text-large mb-lg">Consultez les salaires réalistes de la fonction publique marocaine par échelle.</p>
+      
+      <div class="card mb-xl">
+        <h3>Affichage des salaires</h3>
+        <div class="toggle-group" style="margin-top: 1rem;">
+          <button class="toggle-btn active" onclick="setSalaryView('net')">Salaire Net</button>
+          <button class="toggle-btn" onclick="setSalaryView('gross')">Salaire Brut</button>
+          <button class="toggle-btn" onclick="setSalaryView('both')">Les Deux</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="grid grid-2 mb-2xl">
+      <div class="card">
+        <h3>Tableau des salaires</h3>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="background-color: var(--color-bg-secondary); border-bottom: 2px solid var(--color-border);">
+                <th style="padding: 1rem; text-align: left; font-weight: 700;">Échelle</th>
+                <th style="padding: 1rem; text-align: left; font-weight: 700;">Indice</th>
+                <th style="padding: 1rem; text-align: left; font-weight: 700;" id="salaryHeader">Salaire Net</th>
+              </tr>
+            </thead>
+            <tbody id="salaryTableBody">
+              <!-- Populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <div class="card">
+        <h3>Graphique comparatif</h3>
+        <canvas id="salaryChart" style="max-height: 400px;"></canvas>
+      </div>
+    </div>
+    
+    <div class="card mb-2xl">
+      <h3>Indemnités courantes</h3>
+      <p class="text-muted mb-lg">Les indemnités suivantes s'ajoutent au salaire de base selon le poste et les conditions :</p>
+      
+      <div class="grid grid-3">
+        <div>
+          <h4>🚗 Transport</h4>
+          <p>Indemnité de transport mensuelle : 300 - 500 DH</p>
+        </div>
+        <div>
+          <h4>🏠 Logement</h4>
+          <p>Indemnité de logement mensuelle : 200 - 500 DH</p>
+        </div>
+        <div>
+          <h4>📊 Responsabilité</h4>
+          <p>Indemnité de responsabilité : 100 - 500 DH</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>Informations supplémentaires</h3>
+      <ul style="list-style: none; padding: 0;">
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">
+          <strong>Progression d'échelon :</strong> Les agents progressent dans leur échelle selon l'ancienneté
+        </li>
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">
+          <strong>Allocations familiales :</strong> Suppléments pour enfants à charge
+        </li>
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">
+          <strong>Primes annuelles :</strong> Gratifications selon le ministère
+        </li>
+        <li style="padding: 0.5rem 0;">
+          <strong>Cotisations :</strong> CNSS, retraite et assurance maladie déduites du salaire brut
+        </li>
+      </ul>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>À propos</h3>
+        <ul>
+          <li><a href="a-propos.html">Qui sommes-nous</a></li>
+          <li><a href="contact.html">Nous contacter</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Ressources</h3>
+        <ul>
+          <li><a href="secteur-public.html">Concours publics</a></li>
+          <li><a href="secteur-prive.html">Offres privées</a></li>
+          <li><a href="calendrier.html">Calendrier 2026</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Légal</h3>
+        <ul>
+          <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="mailto:Intelleweb1@gmail.com">Nous écrire</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Emploi360. Tous droits réservés.</p>
+    </div>
+  </footer>
+  
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    let salaryChart = null;
+    let currentView = 'net';
+    
+    function setSalaryView(view) {
+      currentView = view;
+      updateSalaryTable();
+      updateChart();
+      
+      // Update button states
+      document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+    
+    function updateSalaryTable() {
+      const tbody = document.getElementById('salaryTableBody');
+      const header = document.getElementById('salaryHeader');
+      
+      let headerText = 'Salaire Net';
+      if (currentView === 'gross') headerText = 'Salaire Brut';
+      if (currentView === 'both') headerText = 'Salaire Net / Brut';
+      header.textContent = headerText;
+      
+      tbody.innerHTML = scales.map(scale => {
+        const salary = salaryGrid[scale.id];
+        let salaryText = salary.net + ' DH';
+        if (currentView === 'gross') salaryText = salary.gross + ' DH';
+        if (currentView === 'both') salaryText = salary.net + ' / ' + salary.gross + ' DH';
+        
+        return `
+          <tr style="border-bottom: 1px solid var(--color-border);">
+            <td style="padding: 1rem; font-weight: 600;">${scale.name}</td>
+            <td style="padding: 1rem;">${salary.index}</td>
+            <td style="padding: 1rem;">${salaryText}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+    
+    function updateChart() {
+      const ctx = document.getElementById('salaryChart').getContext('2d');
+      
+      const labels = scales.map(s => s.name);
+      const data = currentView === 'net' 
+        ? scales.map(s => salaryGrid[s.id].net)
+        : currentView === 'gross'
+        ? scales.map(s => salaryGrid[s.id].gross)
+        : scales.map(s => (salaryGrid[s.id].net + salaryGrid[s.id].gross) / 2);
+      
+      if (salaryChart) {
+        salaryChart.destroy();
+      }
+      
+      salaryChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: currentView === 'net' ? 'Salaire Net' : currentView === 'gross' ? 'Salaire Brut' : 'Moyenne',
+            data: data,
+            backgroundColor: 'rgba(26, 60, 110, 0.8)',
+            borderColor: 'rgba(26, 60, 110, 1)',
+            borderWidth: 1,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top'
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: function(value) {
+                  return value + ' DH';
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+    
+    // Initialize on page load
+    window.addEventListener('load', () => {
+      updateSalaryTable();
+      updateChart();
+    });
+  </script>
+</body>
+</html>

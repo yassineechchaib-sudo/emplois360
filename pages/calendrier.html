@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calendrier des concours 2026 - Emploi360">
+  <title>Calendrier 2026 | Emploi360</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/rtl.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%231a3c6e' width='100' height='100'/%3E%3Ctext x='50' y='65' font-size='60' font-weight='bold' fill='%23f5a623' text-anchor='middle'%3E360%3C/text%3E%3C/svg%3E">
+  
+  <style>
+    .calendar {
+      width: 100%;
+      margin-bottom: 2rem;
+    }
+    
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background-color: var(--color-bg-secondary);
+      border-radius: var(--radius-lg);
+    }
+    
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .calendar-day-header {
+      text-align: center;
+      font-weight: 700;
+      padding: 0.5rem;
+      background-color: var(--color-primary);
+      color: white;
+      border-radius: var(--radius-md);
+    }
+    
+    .calendar-day {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-size: var(--font-size-sm);
+      background-color: var(--color-bg);
+    }
+    
+    .calendar-day:hover {
+      background-color: var(--color-bg-secondary);
+      transform: scale(1.05);
+    }
+    
+    .calendar-day.other-month {
+      opacity: 0.3;
+    }
+    
+    .calendar-day.holiday {
+      background-color: var(--color-danger);
+      color: white;
+      font-weight: 700;
+    }
+    
+    .calendar-day.has-event {
+      background-color: var(--color-accent);
+      color: white;
+      font-weight: 700;
+    }
+    
+    .calendar-day.today {
+      border: 2px solid var(--color-primary);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1 class="page-title">Calendrier 2026</h1>
+    
+    <p class="text-large mb-2xl">Consultez le calendrier complet des concours, jours fériés et vacances scolaires pour 2026.</p>
+    
+    <div class="card mb-2xl">
+      <h3>Légende</h3>
+      <div class="grid grid-4">
+        <div>
+          <div class="calendar-day holiday" style="margin-bottom: 0.5rem;">J</div>
+          <p class="text-small">Jour férié</p>
+        </div>
+        <div>
+          <div class="calendar-day has-event" style="margin-bottom: 0.5rem;">C</div>
+          <p class="text-small">Concours</p>
+        </div>
+        <div>
+          <div class="calendar-day today" style="margin-bottom: 0.5rem;">A</div>
+          <p class="text-small">Aujourd'hui</p>
+        </div>
+        <div>
+          <div class="calendar-day" style="margin-bottom: 0.5rem;">J</div>
+          <p class="text-small">Jour normal</p>
+        </div>
+      </div>
+    </div>
+    
+    <div id="calendarsContainer">
+      <!-- Populated by JavaScript -->
+    </div>
+    
+    <div class="card">
+      <h3>Informations</h3>
+      <ul style="list-style: none; padding: 0;">
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">
+          <strong>Jours fériés :</strong> Les jours fériés officiels du Maroc sont marqués en rouge
+        </li>
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">
+          <strong>Concours :</strong> Les dates des concours sont marquées en orange
+        </li>
+        <li style="padding: 0.5rem 0;">
+          <strong>Vacances scolaires :</strong> Les périodes de vacances scolaires sont indiquées
+        </li>
+      </ul>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>À propos</h3>
+        <ul>
+          <li><a href="a-propos.html">Qui sommes-nous</a></li>
+          <li><a href="contact.html">Nous contacter</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Ressources</h3>
+        <ul>
+          <li><a href="secteur-public.html">Concours publics</a></li>
+          <li><a href="salaires.html">Grille des salaires</a></li>
+          <li><a href="secteur-prive.html">Offres privées</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Légal</h3>
+        <ul>
+          <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="mailto:Intelleweb1@gmail.com">Nous écrire</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Emploi360. Tous droits réservés.</p>
+    </div>
+  </footer>
+  
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    function generateCalendar() {
+      const container = document.getElementById('calendarsContainer');
+      const months = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+      const dayNames = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+      
+      container.innerHTML = months.map((month, monthIndex) => {
+        const year = 2026;
+        const firstDay = new Date(year, monthIndex, 1);
+        const lastDay = new Date(year, monthIndex + 1, 0);
+        const daysInMonth = lastDay.getDate();
+        const startingDayOfWeek = firstDay.getDay();
+        
+        let html = `
+          <div class="card mb-xl">
+            <div class="calendar-header">
+              <h3>${month} ${year}</h3>
+            </div>
+            <div class="calendar-grid">
+              ${dayNames.map(day => `<div class="calendar-day-header">${day}</div>`).join('')}
+        `;
+        
+        // Previous month days
+        const prevMonthLastDay = new Date(year, monthIndex, 0).getDate();
+        for (let i = startingDayOfWeek - 1; i > 0; i--) {
+          html += `<div class="calendar-day other-month">${prevMonthLastDay - i + 1}</div>`;
+        }
+        
+        // Current month days
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateStr = `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const isHoliday = moroccanHolidays2026.some(h => h.date === dateStr);
+          const hasConcours = publicConcours.some(c => c.testDate === dateStr || c.deadline === dateStr);
+          const isToday = new Date().toISOString().split('T')[0] === dateStr;
+          
+          let classes = 'calendar-day';
+          if (isHoliday) classes += ' holiday';
+          if (hasConcours) classes += ' has-event';
+          if (isToday) classes += ' today';
+          
+          const label = isHoliday ? 'J' : hasConcours ? 'C' : day;
+          html += `<div class="${classes}" title="${isHoliday ? 'Jour férié' : hasConcours ? 'Concours' : ''}">${label}</div>`;
+        }
+        
+        // Next month days
+        const totalCells = Math.ceil((daysInMonth + startingDayOfWeek - 1) / 7) * 7;
+        for (let day = 1; day <= totalCells - daysInMonth - (startingDayOfWeek - 1); day++) {
+          html += `<div class="calendar-day other-month">${day}</div>`;
+        }
+        
+        html += `</div></div>`;
+        return html;
+      }).join('');
+    }
+    
+    window.addEventListener('load', generateCalendar);
+  </script>
+</body>
+</html>

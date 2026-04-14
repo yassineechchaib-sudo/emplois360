@@ -1,0 +1,165 @@
+/* ════════════════════════════════════════
+   EMPLOI360 - RTL STYLESHEET
+   ════════════════════════════════════════ */
+
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6 {
+  text-align: right;
+}
+
+[dir="rtl"] p {
+  text-align: right;
+}
+
+[dir="rtl"] .header-container {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .logo {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .header-controls {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .sidebar {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid var(--color-border);
+  transform: translateX(100%);
+}
+
+[dir="rtl"] .sidebar.active {
+  transform: translateX(0);
+}
+
+[dir="rtl"] .sidebar-close {
+  right: auto;
+  left: var(--spacing-lg);
+}
+
+[dir="rtl"] .sidebar-submenu {
+  margin-left: 0;
+  margin-right: var(--spacing-md);
+}
+
+[dir="rtl"] .card-header {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .card-meta {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .card-tags {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .card:hover {
+  border-left: none;
+  border-right: 4px solid var(--color-accent);
+}
+
+[dir="rtl"] .flex {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .flex-between {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .scroll-to-top {
+  right: auto;
+  left: var(--spacing-xl);
+}
+
+[dir="rtl"] .form-input,
+[dir="rtl"] .form-textarea,
+[dir="rtl"] .form-select {
+  text-align: right;
+}
+
+[dir="rtl"] .toggle-group {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .btn-icon {
+  margin-left: 0;
+  margin-right: var(--spacing-sm);
+}
+
+[dir="rtl"] .card-meta {
+  justify-content: flex-end;
+}
+
+[dir="rtl"] .flex-center {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] footer {
+  border-right: 1px solid var(--color-border);
+  border-left: none;
+}
+
+[dir="rtl"] .footer-section {
+  text-align: right;
+}
+
+[dir="rtl"] .footer-section ul li {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+/* Animations for RTL */
+[dir="rtl"] @keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+[dir="rtl"] @keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive RTL */
+@media (max-width: 768px) {
+  [dir="rtl"] .sidebar {
+    width: 280px;
+  }
+
+  [dir="rtl"] main {
+    margin-right: 0;
+    margin-left: 0;
+  }
+}

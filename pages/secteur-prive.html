@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Offres d'emploi du secteur privé au Maroc - Emploi360">
+  <meta name="keywords" content="offres d'emploi, secteur privé, Maroc, emploi">
+  <meta property="og:title" content="Offres d'Emploi Privées | Emploi360">
+  <meta property="og:description" content="Découvrez les meilleures offres d'emploi du secteur privé marocain">
+  <title>Offres d'Emploi Privées | Emploi360</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/rtl.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%231a3c6e' width='100' height='100'/%3E%3Ctext x='50' y='65' font-size='60' font-weight='bold' fill='%23f5a623' text-anchor='middle'%3E360%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <main class="container">
+    <h1 class="page-title">Offres d'Emploi - Secteur Privé</h1>
+    
+    <div class="grid grid-4 mb-2xl">
+      <div class="card">
+        <label class="setting-label">Domaine</label>
+        <select id="sectorFilter" class="setting-select" onchange="applyFilters()">
+          <option value="">Tous les domaines</option>
+          <option value="Finance">Finance</option>
+          <option value="IT">IT</option>
+          <option value="Marketing">Marketing</option>
+          <option value="RH">RH</option>
+          <option value="Logistique">Logistique</option>
+          <option value="Industrie">Industrie</option>
+          <option value="Commerce">Commerce</option>
+          <option value="Télécoms">Télécoms</option>
+        </select>
+      </div>
+      
+      <div class="card">
+        <label class="setting-label">Expérience</label>
+        <select id="experienceFilter" class="setting-select" onchange="applyFilters()">
+          <option value="">Tous les niveaux</option>
+          <option value="Sans expérience">Sans expérience</option>
+          <option value="Junior (1–3 ans)">Junior (1–3 ans)</option>
+          <option value="Confirmé (3–7 ans)">Confirmé (3–7 ans)</option>
+          <option value="Senior (+7 ans)">Senior (+7 ans)</option>
+        </select>
+      </div>
+      
+      <div class="card">
+        <label class="setting-label">Type de contrat</label>
+        <select id="contractFilter" class="setting-select" onchange="applyFilters()">
+          <option value="">Tous les contrats</option>
+          <option value="CDI">CDI</option>
+          <option value="CDD">CDD</option>
+          <option value="Stage">Stage</option>
+          <option value="Freelance">Freelance</option>
+        </select>
+      </div>
+      
+      <div class="card">
+        <label class="setting-label">Région</label>
+        <select id="regionFilter" class="setting-select" onchange="applyFilters()">
+          <option value="">Toutes régions</option>
+          ${regions.map(r => `<option value="${r}">${r}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    
+    <div class="flex mb-xl">
+      <input type="text" id="searchInput" class="form-input" placeholder="Rechercher une offre..." style="flex: 1;" onkeyup="applyFilters()">
+      <button onclick="resetFilters()" class="btn btn-secondary ml-md">Réinitialiser</button>
+    </div>
+    
+    <p class="text-muted mb-lg">Résultats: <strong id="resultCount">0</strong> offres trouvées</p>
+    
+    <div class="grid grid-2" id="offersGrid">
+      <!-- Populated by JavaScript -->
+    </div>
+  </main>
+  
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>À propos</h3>
+        <ul>
+          <li><a href="a-propos.html">Qui sommes-nous</a></li>
+          <li><a href="contact.html">Nous contacter</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Ressources</h3>
+        <ul>
+          <li><a href="secteur-public.html">Concours publics</a></li>
+          <li><a href="salaires.html">Grille des salaires</a></li>
+          <li><a href="calendrier.html">Calendrier 2026</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Légal</h3>
+        <ul>
+          <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="mailto:Intelleweb1@gmail.com">Nous écrire</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Emploi360. Tous droits réservés.</p>
+    </div>
+  </footer>
+  
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    function applyFilters() {
+      const filters = {
+        sector: document.getElementById('sectorFilter').value,
+        experience: document.getElementById('experienceFilter').value,
+        contractType: document.getElementById('contractFilter').value,
+        region: document.getElementById('regionFilter').value,
+        search: document.getElementById('searchInput').value
+      };
+      
+      const results = filterPrivateOffers(filters);
+      displayOffers(results);
+      document.getElementById('resultCount').textContent = results.length;
+    }
+    
+    function displayOffers(offers) {
+      const grid = document.getElementById('offersGrid');
+      
+      if (offers.length === 0) {
+        grid.innerHTML = '<p class="text-center text-muted" style="grid-column: 1/-1;">Aucune offre trouvée</p>';
+        return;
+      }
+      
+      grid.innerHTML = offers.map(offer => {
+        const isNew = isBadgeNew(offer.postedAt);
+        const isTrending = isBadgeTrending(offer.views);
+        const isFav = isFavorite(offer.id, 'offer');
+        
+        return `
+          <div class="card stagger-item">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">${offer.title}</h3>
+                <p class="text-muted">${offer.company}</p>
+              </div>
+              <button class="btn-icon" onclick="toggleFavorite(${offer.id}, 'offer')" title="Ajouter aux favoris">
+                ${isFav ? '❤️' : '🤍'}
+              </button>
+            </div>
+            
+            <div class="card-meta">
+              <span>📍 ${offer.city}</span>
+              <span>💼 ${offer.contractType}</span>
+              <span>👁️ ${offer.views} vues</span>
+            </div>
+            
+            <div class="card-tags">
+              ${isNew ? '<span class="tag success">Nouveau</span>' : ''}
+              ${isTrending ? '<span class="tag accent">Tendance</span>' : ''}
+              ${offer.isPaid ? '<span class="tag success">Rémunéré</span>' : ''}
+              <span class="tag primary">${offer.sector}</span>
+              <span class="tag">${offer.experience}</span>
+            </div>
+            
+            <p class="text-muted mb-lg">
+              ${offer.salaryMin > 0 ? `💰 ${offer.salaryMin.toLocaleString()} - ${offer.salaryMax.toLocaleString()} DH` : 'Salaire à négocier'}
+            </p>
+            
+            <div class="flex" style="gap: 0.5rem;">
+              <a href="offre-privee-detail.html?id=${offer.id}" class="btn btn-primary" style="flex: 1;">Voir le détail</a>
+              <button class="btn-icon" onclick="copyToClipboard('${window.location.origin}/pages/offre-privee-detail.html?id=${offer.id}')" title="Copier le lien">
+                🔗
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function toggleFavorite(id, type) {
+      if (isFavorite(id, type)) {
+        removeFavorite(id, type);
+      } else {
+        saveFavorite(id, type);
+      }
+      applyFilters();
+    }
+    
+    function resetFilters() {
+      document.getElementById('sectorFilter').value = '';
+      document.getElementById('experienceFilter').value = '';
+      document.getElementById('contractFilter').value = '';
+      document.getElementById('regionFilter').value = '';
+      document.getElementById('searchInput').value = '';
+      applyFilters();
+    }
+    
+    // Initialize on page load
+    window.addEventListener('load', applyFilters);
+  </script>
+</body>
+</html>
